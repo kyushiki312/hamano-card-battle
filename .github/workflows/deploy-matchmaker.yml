@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   deploy:
@@ -17,9 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Deploy Worker
+        id: deploy
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
           workingDirectory: worker
+      - name: Set API URL and redeploy GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          if [ -z "$WORKER_URL" ]; then
+            echo "Cloudflare did not return a Worker URL."
+            exit 1
+          fi
+          gh variable set RANK_API_URL --body "$WORKER_URL" --repo "$GITHUB_REPOSITORY"
+          gh workflow run pages.yml --ref main
