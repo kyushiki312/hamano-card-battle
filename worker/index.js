@@ -161,4 +161,4 @@ export class Matchmaker {
   }
 }
 
-// redeploy trigger: retry after Cloudflare credentials were configured
+// redeploy trigger: retry after corrected Cloudflare Account ID
