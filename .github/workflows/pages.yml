@@ -27,6 +27,13 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Configure matchmaking endpoint
+        env:
+          RANK_API_URL: ${{ vars.RANK_API_URL }}
+        run: |
+          if [ -n "$RANK_API_URL" ]; then
+            sed -i "s|__RANK_API_URL__|$RANK_API_URL|g" index.html
+          fi
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
