@@ -160,3 +160,5 @@ export class Matchmaker {
     return json({ error: "Unknown action" }, 400);
   }
 }
+
+// redeploy trigger: retry after Cloudflare credentials were configured
