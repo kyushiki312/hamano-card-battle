@@ -28,10 +28,9 @@ jobs:
         with:
           enablement: true
       - name: Configure matchmaking endpoint
-        env:
-          RANK_API_URL: ${{ vars.RANK_API_URL }}
         run: |
-          if [ -n "$RANK_API_URL" ]; then
+          if [ -s worker-url.txt ]; then
+            RANK_API_URL="$(cat worker-url.txt)"
             sed -i "s|__RANK_API_URL__|$RANK_API_URL|g" index.html
           fi
       - name: Upload site
