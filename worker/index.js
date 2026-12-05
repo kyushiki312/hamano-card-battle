@@ -40,9 +40,16 @@ export class Matchmaker {
   constructor(state) {
     this.state = state;
     this.storage = state.storage;
+    this.serial = Promise.resolve();
   }
 
-  async fetch(request) {
+  fetch(request) {
+    const task = this.serial.then(() => this.handle(request));
+    this.serial = task.catch(() => {});
+    return task;
+  }
+
+  async handle(request) {
     let body;
     try { body = await request.json(); }
     catch { return json({ error: "Invalid JSON" }, 400); }
