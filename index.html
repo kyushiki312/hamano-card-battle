@@ -623,7 +623,7 @@ async function rankApi(action,M,extra={},keepalive=false){
  const R=await rdb();if(R)return dbRank(R,action,M,extra);
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),15000);
  try{
-  const r=await fetch("/api/rank",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...(M&&M.auth||{}),...(M&&M.matchId?{match:M.matchId}:{}),...extra}),signal:ctrl.signal,keepalive});
+  const r=await fetch("__RANK_API_URL__/api/rank",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...(M&&M.auth||{}),...(M&&M.matchId?{match:M.matchId}:{}),...extra}),signal:ctrl.signal,keepalive});
   let d;try{d=await r.json()}catch(e){throw Error("対戦サーバーに接続できません。少し待ってから試してください")}
   if(!r.ok)throw Error(d.error||"対戦サーバーに接続できません");return d;
  }finally{clearTimeout(timeout)}
