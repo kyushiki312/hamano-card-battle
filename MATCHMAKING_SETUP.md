@@ -23,11 +23,9 @@ API Tokenはチャットやソースコードに貼らず、GitHub Secretsにだ
 
 ## 3. 公開ゲームへ接続先を設定
 
-GitHubリポジトリの Settings → Secrets and variables → Actions → Variables に次を追加します。
+Workerのデプロイが成功すると、GitHub ActionsがWorker URLをRepository variable `RANK_API_URL` に自動保存し、GitHub Pagesを再デプロイします。手動でURLをコピーする必要はありません。
 
-- `RANK_API_URL` = WorkerのURL（例: `https://hamano-card-matchmaker.example.workers.dev`。末尾のスラッシュは不要）
-
-その後、Actions → **Deploy to GitHub Pages** → **Run workflow** を実行します。ゲームの公開HTMLに接続先が埋め込まれます。
+Actionsの実行結果: https://github.com/kyushiki312/hamano-card-battle/actions
 
 ## 4. 対戦
 
